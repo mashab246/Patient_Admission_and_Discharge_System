@@ -1,0 +1,20 @@
+{% extends "BASE.html" %}
+
+{% block content %}
+<h1>ADD ADMISSION</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+    
+    {{form}}
+    
+    <button type="submit">
+        SAVE ADMISSION
+    </button>
+</form>
+
+{% if msg %}
+{{msg}}
+{% endif %}
+
+{% endblock  %}

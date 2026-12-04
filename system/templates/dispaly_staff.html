@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>OUR STAFF MEMBERS</h1>
+
+<a href="{% url 'add_staff_page' %}">Add Staff</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>Staff ID</th>
+                <th>Full Name</th>
+                <th>ROLE</th>
+                <th>SPECIALISATION</th>
+                <th>ASSIGNED WARD</th>
+                <th>Phone No</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for staff in staffs %}
+            <tr>
+                <td>staff.id</td>
+                <td>staff.staff_id</td>
+                <td>staff.fullname</td>
+                <td>staff.role</td>
+                <td>staff.specialisation</td>
+                <td>staff.assigned_ward</td>
+                <td>staff.phone_number</td>
+                <td>
+                    <a href="{% url 'edit_staff_page' staff.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_staff_page' staff.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}

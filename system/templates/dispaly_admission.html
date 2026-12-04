@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>OUR PATIENTS</h1>
+
+<a href="{% url 'add_admission_page' %}">Add Admission</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>Admission No</th>
+                <th>Admitting Doctor</th>
+                <th>Ward</th>
+                <th>Bed</th>
+                <th>Admission Date & Time</th>
+                <th>Admission Type</th>
+                <th>Reason for Admission</th>
+                <th>Status</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for admission in admissions %}
+            <tr>
+                <td>admission.id</td>
+                <td>admission.admission_no</td>
+                <td>admission.admitting_doctor</td>
+                <td>admission.ward</td>
+                <td>admission.bed</td>
+                <td>admission.Admission_date_and_time</td>
+                <td>admission.admission_type</td>
+                <td>admission.reason_for_admission</td>
+                <td>admission.status</td>
+                <td>
+                    <a href="{% url 'edit_admission_page' admission.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_admission_page' admission.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>OUR WARD</h1>
+
+<a href="{% url 'add_ward_page' %}">Add Ward</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>WARD CODE</th>
+                <th>WARD Name</th>
+                <th>WARD TYPE</th>
+                <th>SPECIALISATION</th>
+                <th>ASSIGNED WARD</th>
+                <th>DAILY BED CHARGES</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for ward in wards %}
+            <tr>
+                <td>ward.id</td>
+                <td>ward.ward_code</td>
+                <td>ward.ward_name</td>
+                <td>ward.ward_type</td>
+                <td>ward.daily_bed_charge</td>
+                <td>ward.assigned_ward</td>
+                <td>
+                    <a href="{% url 'edit_ward_page' ward.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_ward_page' ward.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}

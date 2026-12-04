@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>ADD DISCHARGE</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+    
+    {{form}}
+    
+    <button type="submit">
+        SAVE DISCHARGE
+    </button>
+</form>
+
+{% if msg %}
+{{msg}}
+{% endif %}
+
+{% endblock  %}

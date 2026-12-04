@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>WELCOME TO THE PATIENT ADMISSION AND DISCHARGE SYSTEM</h1>
+
+    <nav>
+        <a href="{% url "Patients_page" %}">Patients</a>
+        <a href="{% url "Staff_page" %}">Staff</a>
+        <a href="{% url "Ward_page" %}">Ward</a>
+        <a href="{% url "Bed_page" %}">Bed</a>
+        <a href="{% url "Bill_page" %}">Bill</a>
+        <a href="{% url "Admission_page" %}">Admission</a>
+        <a href="{% url "Bill_page" %}">Discharge</a>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+</body>
+</html>

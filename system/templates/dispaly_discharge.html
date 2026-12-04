@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>OUR DISCHARGES</h1>
+
+<a href="{% url 'add_discharge_page' %}">Add Discharge</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>Discharge Date & Time</th>
+                <th>Final Diagnosis</th>
+                <th>Discharge TYPE</th>
+                <th>Discharge Summary</th>
+                <th>Followup Date</th>
+                <th>DAILY BED CHARGES</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for discharge in discharges %}
+            <tr>
+                <td>discharge.id</td>
+                <td>discharge.discharge_date_and_time</td>
+                <td>discharge.final_diagnosis</td>
+                <td>discharge.discharge_type</td>
+                <td>discharge.discharge_summary</td>
+                <td>discharge.follow_up_date</td>
+                <td>
+                    <a href="{% url 'edit_discharge_page' discharge.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_discharge_page' discharge.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}

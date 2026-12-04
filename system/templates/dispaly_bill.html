@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>OUR Bill</h1>
+
+<a href="{% url 'add_bill_page' %}">Add Bill</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>Pay Method</th>
+                <th>Admission</th>
+                <th>Bed Charges</th>
+                <th>Medicatin Charges</th>
+                <th>Lab Charges</th>
+                <th>Procedure Charges</th>
+                <th>Insurance Cover Amount</th>
+                <th>Total Amount</th>
+                <th>Amount Paid</th>
+                <th>Payment Method</th>
+                <th>Last Payment Date</th>
+                <th>Balance</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>bill.id</td>
+                <td>bill.Pay_method</td>
+                <td>bill.admission</td>
+                <td>bill.bed_charges</td>
+                <td>bill.medication_charges</td>
+                <td>bill.labaratory_charges</td>
+                <td>bill.procedure_charges</td>
+                <td>bill.insurance_cover_amount</td>
+                <td>bill.total_amount</td>
+                <td>bill.amount_paid</td>
+                <td>bill.payment_method</td>
+                <td>bill.last_payment_date</td>
+                <td>bill.balance</td>
+                <td>
+                    <a href="{% url 'edit_bill_page' bill.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_bill_page' bill.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}

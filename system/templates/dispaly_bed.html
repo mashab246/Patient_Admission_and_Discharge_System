@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>OUR BEDS</h1>
+
+<a href="{% url 'add_bed_page' %}">Add BED</a>
+
+<form action="">
+    <table border = "1">
+        <tr>
+            <thead>
+                <th>ID</th>
+                <th>BED NUMBER</th>
+                <th>WARD</th>
+                <th>STATUS</th>
+            </thead>
+        </tr>
+        <tbody>
+            {% for bed in beds %}
+            <tr>
+                <td>bed.id</td>
+                <td>bed.bed_number</td>
+                <td>bed.ward</td>
+                <td>bed.status</td>
+                <td>
+                    <a href="{% url 'edit_bed_page' bed.pk %}">EDIT</a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_bed_page' bed.pk %}">DELETE</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock  %}
